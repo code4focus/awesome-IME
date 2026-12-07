@@ -2,6 +2,8 @@
 
 Open-source repositories, technical specifications, and community consensus for the Input Method Editor (IME) technology stack, focusing on Chinese (full Pinyin, double Pinyin, Wubi) and English.
 
+Browse the searchable web directory (category filters, keyword search, and optional semantic search) at [code4focus.github.io/awesome-IME](https://code4focus.github.io/awesome-IME/).
+
 ## Contents
 
 - [Engine Extensions](#engine-extensions)
