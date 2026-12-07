@@ -1,0 +1,30 @@
+slug: librime-qjs
+name: librime-qjs
+url: https://github.com/HuangJian/librime-qjs
+repo: HuangJian/librime-qjs
+category: engine-extensions
+order: 2
+summary: JavaScript scripting extension for librime supporting QuickJS and macOS JavaScriptCore backends; C++ and JavaScript.
+description: |
+  Exposes librime pipeline stages (processors, translators, filters) to JavaScript using either embedded QuickJS or the native macOS JavaScriptCore runtime.
+  Provides an alternative scripting host to Lua for developers authoring Rime extensions in JavaScript or TypeScript.
+source_lang: en
+facets:
+  layer: extension
+  languages: [C++, JavaScript]
+  platforms: [Linux, macOS, Windows]
+  schemes: [full-pinyin, double-pinyin, wubi, general]
+  keywords: [librime, Rime, QuickJS, JavaScriptCore, scripting, plugin]
+media:
+  cover: ""
+  screenshots: []
+  snippet:
+    lang: yaml
+    title: Rime Schema Hook
+    code: |
+      engine:
+        processors:
+          - qjs_processor@custom_processor
+        filters:
+          - qjs_filter@custom_filter
+links: {}

@@ -1,0 +1,27 @@
+slug: zhconv-rs
+name: zhconv-rs
+url: https://github.com/Gowee/zhconv-rs
+repo: Gowee/zhconv-rs
+category: lexicons-normalization
+order: 2
+summary: Script conversion library using a double-array Aho-Corasick automaton over MediaWiki and OpenCC rulesets; Rust.
+description: |
+  Performs Chinese regional script conversion in Rust using a byte-level double-array Aho-Corasick automaton with compact target-table descriptors.
+  Supports MediaWiki conversion tables and OpenCC rulesets, targeting native Rust applications and WebAssembly runtimes.
+source_lang: en
+facets:
+  layer: lexicon
+  languages: [Rust]
+  platforms: [Linux, macOS, Windows, Web/WASM]
+  schemes: [general]
+  keywords: [script conversion, double-array Aho-Corasick automaton, DAAC, MediaWiki, OpenCC, Rust, WASM]
+media:
+  cover: ""
+  screenshots: []
+  snippet:
+    lang: rust
+    title: Variant Conversion Call
+    code: |
+      use zhconv::{zhconv, Variant};
+      let converted = zhconv("输入法词库", Variant::ZhTW);
+links: {}

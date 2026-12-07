@@ -1,0 +1,28 @@
+slug: pyim
+name: pyim
+url: https://github.com/tumashu/pyim
+repo: tumashu/pyim
+category: editor-utilities
+order: 1
+summary: Chinese input method implemented in Emacs Lisp supporting full Pinyin, double Pinyin, and Wubi; Emacs Lisp.
+description: |
+  Pure Emacs Lisp input method framework integrating with Emacs' native `input-method` interface, supporting full Pinyin, double Pinyin, Wubi, and Cangjie schemes.
+  Avoids OS-level IME focus and keybinding conflicts inside Emacs buffers while supporting external lexicon packs and customizable candidate popups.
+source_lang: en
+facets:
+  layer: frontend
+  languages: [Emacs Lisp]
+  platforms: [Emacs, Linux, macOS, Windows]
+  schemes: [full-pinyin, double-pinyin, wubi]
+  keywords: [Emacs, input method, full Pinyin, double Pinyin, Wubi, candidate window]
+media:
+  cover: ""
+  screenshots: []
+  snippet:
+    lang: elisp
+    title: Basic Emacs Configuration
+    code: |
+      (require 'pyim)
+      (setq default-input-method "pyim")
+      (pyim-default-scheme 'quanpin)
+links: {}

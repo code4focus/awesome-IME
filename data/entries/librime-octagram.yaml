@@ -1,0 +1,29 @@
+slug: librime-octagram
+name: librime-octagram
+url: https://github.com/lotem/librime-octagram
+repo: lotem/librime-octagram
+category: decoding-primitives
+order: 3
+summary: N-gram grammar plugin extending librime candidate scoring; C++.
+description: |
+  Adds a statistical N-gram language model component to librime, scoring multi-word candidate sequences against precompiled binary grammar tables.
+  Integrates directly with librime translators to improve contextual candidate ranking over unigram frequency lookups.
+source_lang: en
+facets:
+  layer: language-model
+  languages: [C++]
+  platforms: [Linux, macOS, Windows, Android, iOS]
+  schemes: [full-pinyin, double-pinyin, wubi, general]
+  keywords: [librime, Rime, N-gram, statistical language model, candidate scoring, grammar]
+media:
+  cover: ""
+  screenshots: []
+  snippet:
+    lang: yaml
+    title: Grammar Component Configuration
+    code: |
+      grammar:
+        language: zh-hans-t-essay-bgw
+        collocation_max_length: 5
+        collocation_min_length: 2
+links: {}

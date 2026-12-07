@@ -1,0 +1,30 @@
+slug: librime-lua
+name: librime-lua
+url: https://github.com/hchunhui/librime-lua
+repo: hchunhui/librime-lua
+category: engine-extensions
+order: 1
+summary: Lua scripting extension for librime processors, segmentors, translators, and filters; C++ and Lua.
+description: |
+  Embeds a Lua runtime into the librime conversion pipeline so schema authors can implement custom processors, segmentors, translators, and candidate filters without recompiling C++ plugins.
+  Commonly used to script date/time expansion, dynamic candidate filtering, and custom key event handling in Rime schemas.
+source_lang: en
+facets:
+  layer: extension
+  languages: [C++, Lua]
+  platforms: [Linux, macOS, Windows, Android, iOS]
+  schemes: [full-pinyin, double-pinyin, wubi, general]
+  keywords: [librime, Rime, processor, segmentor, translator, filter, Lua]
+media:
+  cover: ""
+  screenshots: []
+  snippet:
+    lang: yaml
+    title: Rime Schema Pipeline Registration
+    code: |
+      engine:
+        translators:
+          - lua_translator@date_translator
+        filters:
+          - lua_filter@single_char_filter
+links: {}

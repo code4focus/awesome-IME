@@ -1,0 +1,16 @@
+- id: engine-extensions
+  title: Engine Extensions
+  order: 1
+  description: Scripting bindings and extension modules for input method engines.
+- id: decoding-primitives
+  title: Decoding Primitives, Data Structures & Language Models
+  order: 2
+  description: Static tries, finite state transducers, and statistical language models for lexicon indexing and candidate scoring.
+- id: lexicons-normalization
+  title: Lexicons & Text Normalization
+  order: 3
+  description: Script conversion libraries and cross-format lexicon tooling for Chinese input methods.
+- id: editor-utilities
+  title: Editor Integration & Input Source Utilities
+  order: 4
+  description: Editor-native input methods and OS-level input source switching utilities.

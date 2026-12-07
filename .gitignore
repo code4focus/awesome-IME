@@ -1,3 +1,12 @@
 .local/
 *.local.md
 .DS_Store
+
+# Site build & generated artifacts
+site/node_modules/
+site/dist/
+site/.astro/
+site/src/generated/
+site/public/generated/
+site/public/search/
+site/public/media/

@@ -1,0 +1,75 @@
+---
+import '../styles/global.css';
+import { withBase } from '../lib/data';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'Open-source repositories, technical specifications, and community consensus for the Input Method Editor (IME) technology stack.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="h-full antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+  </head>
+  <body class="min-h-full bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 flex flex-col">
+    <header class="sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-950/85 backdrop-blur-md">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
+        <a href={withBase('/')} class="flex items-center gap-2.5 font-semibold tracking-tight text-slate-900 dark:text-white">
+          <span class="inline-flex h-7 w-7 items-center justify-center rounded-md bg-slate-900 text-white dark:bg-sky-500/20 dark:text-sky-300 dark:border dark:border-sky-500/30 font-mono text-xs font-bold">
+            IM
+          </span>
+          <span>Awesome IME</span>
+        </a>
+        <nav class="flex items-center gap-4 text-sm text-slate-600 dark:text-slate-400">
+          <a href={withBase('/')} class="hover:text-slate-900 dark:hover:text-white transition-colors">
+            Directory
+          </a>
+          <a
+            href="https://github.com/code4focus/awesome-IME"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 rounded-md border border-slate-200 dark:border-slate-800 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700 hover:text-slate-900 dark:hover:text-white transition-colors"
+          >
+            GitHub
+            <span aria-hidden="true">↗</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="mt-16 border-t border-slate-200 dark:border-slate-800/80 py-8 text-xs text-slate-500 dark:text-slate-400">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+        <p>Awesome IME — Technical archive for Chinese &amp; English input method engineering.</p>
+        <p>
+          Licensed under
+          <a
+            href="https://github.com/code4focus/awesome-IME/blob/main/LICENSE"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="underline hover:text-slate-700 dark:hover:text-slate-200"
+          >
+            CC BY-NC 4.0
+          </a>.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

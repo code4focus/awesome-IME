@@ -1,0 +1,29 @@
+slug: macism
+name: macism
+url: https://github.com/laishulu/macism
+repo: laishulu/macism
+category: editor-utilities
+order: 2
+summary: Command-line input source switcher for macOS addressing CJK input source switching latency; Swift.
+description: |
+  Switches macOS input sources from the command line using Carbon Text Services Manager (TSM) APIs with port IPC handling to mitigate CJK input source activation delays.
+  Frequently paired with modal editors such as Vim and Neovim to automatically restore an ASCII layout when leaving insert mode.
+source_lang: en
+facets:
+  layer: utility
+  languages: [Swift]
+  platforms: [macOS]
+  schemes: [general]
+  keywords: [macOS, input source, Carbon, TSM, CJK latency, Vim, Neovim, CLI]
+media:
+  cover: ""
+  screenshots: []
+  snippet:
+    lang: bash
+    title: Query and Switch Input Source
+    code: |
+      # Print current input source ID
+      macism
+      # Switch to ABC layout
+      macism com.apple.keylayout.ABC
+links: {}

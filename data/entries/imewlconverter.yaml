@@ -1,0 +1,26 @@
+slug: imewlconverter
+name: imewlconverter
+url: https://github.com/studyzy/imewlconverter
+repo: studyzy/imewlconverter
+category: lexicons-normalization
+order: 3
+summary: Cross-format lexicon converter supporting multiple Chinese input method formats; C#.
+description: |
+  Converts word lists and frequency tables across mainstream Chinese input method lexicon formats (including Rime, Sogou SCEL, Baidu, QQ, Wubi, and plain-text tables).
+  Provides both a desktop GUI and a cross-platform CLI for batch lexicon preprocessing and filtering.
+source_lang: zh
+facets:
+  layer: lexicon
+  languages: [C#]
+  platforms: [Windows, Linux, macOS]
+  schemes: [full-pinyin, double-pinyin, wubi, general]
+  keywords: [lexicon converter, SCEL, Rime dictionary, word list, batch conversion]
+media:
+  cover: ""
+  screenshots: []
+  snippet:
+    lang: bash
+    title: CLI Lexicon Conversion
+    code: |
+      dotnet ImeWlConverterCmd.dll -i:scel ./source.scel -o:rime ./output.dict.yaml
+links: {}

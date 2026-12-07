@@ -1,0 +1,28 @@
+{
+  "name": "awesome-ime-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync-readme": "node scripts/sync-readme.mjs",
+    "check-readme": "node scripts/sync-readme.mjs --check",
+    "fetch-meta": "node scripts/fetch-github-meta.mjs",
+    "generate-covers": "node scripts/generate-covers.mjs",
+    "build-search": "node scripts/build-search-index.mjs",
+    "prepare-data": "npm run check-readme && npm run generate-covers && npm run build-search",
+    "dev": "npm run prepare-data && astro dev",
+    "build": "npm run prepare-data && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "astro": "^5.7.0",
+    "minisearch": "^7.1.2",
+    "tailwindcss": "^4.1.0"
+  },
+  "devDependencies": {
+    "@huggingface/transformers": "^3.5.0",
+    "js-yaml": "^4.1.0",
+    "typescript": "^5.8.0"
+  }
+}

@@ -1,0 +1,31 @@
+slug: fst
+name: fst
+url: https://github.com/BurntSushi/fst
+repo: BurntSushi/fst
+category: decoding-primitives
+order: 2
+summary: Streaming finite state transducer library for static lexicon indexing, memory-mapped lookup, and automaton intersection; Rust.
+description: |
+  Constructs minimized finite state transducers (FSTs) in a streaming pass over sorted byte keys mapped to unsigned 64-bit values.
+  Supports zero-copy memory-mapped lookup, range queries, Levenshtein/subsequence automaton intersection, and set operations suitable for static lexicon indexes.
+source_lang: en
+facets:
+  layer: primitive
+  languages: [Rust]
+  platforms: [Linux, macOS, Windows, Web/WASM]
+  schemes: [general]
+  keywords: [finite state transducer, FST, automaton, mmap, static lexicon, streaming builder]
+media:
+  cover: ""
+  screenshots: []
+  snippet:
+    lang: rust
+    title: Streaming FST Map Query
+    code: |
+      use fst::{IntoStreamer, Map, Streamer};
+      let map = Map::from_iter([("pinyin", 100), ("wubi", 80)])?;
+      let mut stream = map.range().ge("pi").lt("q").into_stream();
+      while let Some((k, v)) = stream.next() {
+          // k: &[u8], v: u64
+      }
+links: {}

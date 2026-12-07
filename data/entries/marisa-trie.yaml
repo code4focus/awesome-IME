@@ -1,0 +1,32 @@
+slug: marisa-trie
+name: marisa-trie
+url: https://github.com/s-yata/marisa-trie
+repo: s-yata/marisa-trie
+category: decoding-primitives
+order: 1
+summary: Static LOUDS trie library for compact lexicon storage, prefix lookup, and predictive search; C++.
+description: |
+  Implements a Matching Algorithm with Recursively Implemented StorAge (MARISA) static trie encoded with Level-Order Unary Degree Sequence (LOUDS) bitvectors.
+  Supports memory-mapped static dictionaries, common-prefix search, and predictive lookup with compact memory footprint for large IME lexicons.
+source_lang: en
+facets:
+  layer: primitive
+  languages: [C++]
+  platforms: [Linux, macOS, Windows]
+  schemes: [general]
+  keywords: [LOUDS trie, succinct data structure, prefix lookup, predictive search, lexicon indexing, mmap]
+media:
+  cover: ""
+  screenshots: []
+  snippet:
+    lang: cpp
+    title: Static Dictionary Prefix Lookup
+    code: |
+      marisa::Trie trie;
+      trie.mmap("lexicon.marisa");
+      marisa::Agent agent;
+      agent.set_query("pin");
+      while (trie.predictive_search(agent)) {
+        // read matched key and ID from agent.key()
+      }
+links: {}

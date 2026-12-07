@@ -1,0 +1,35 @@
+# Search-only synonym and cross-language recall table.
+# Tracked prose remains strictly English and conforms to repository terminology.
+groups:
+  - canonical: full Pinyin
+    aliases: [quanpin, pinyin, 全拼, 拼音]
+  - canonical: double Pinyin
+    aliases: [shuangpin, 2-key pinyin, 双拼]
+  - canonical: Wubi
+    aliases: [five-stroke, shape-based, 五笔, 形码]
+  - canonical: script conversion
+    aliases: [traditional simplified, opencc, zhconv, 繁简转换, 简繁转换, 繁体, 简体]
+  - canonical: lexicon
+    aliases: [dictionary, word list, vocab, 词库, 词典, 词表]
+  - canonical: lexicon converter
+    aliases: [scel, dict converter, 词库转换, 细胞词库]
+  - canonical: input source
+    aliases: [keyboard layout, ime switch, input switcher, 输入法切换, 输入源, 切换卡顿, 延迟]
+  - canonical: LOUDS trie
+    aliases: [succinct trie, prefix tree, 前缀树, 字典树, 压缩前缀树]
+  - canonical: finite state transducer
+    aliases: [fst, automaton, mmap, 有限状态机, 状态转换器, 内存映射]
+  - canonical: double-array Aho-Corasick automaton
+    aliases: [daac, ac automaton, multi-pattern, 多模匹配, 自动机]
+  - canonical: statistical language model
+    aliases: [ngram, n-gram, octagram, grammar, 语言模型, 语法模型, 候选排序]
+  - canonical: librime
+    aliases: [rime, 中州韵, 鼠须管, 小狼毫, 插件, 扩展]
+  - canonical: Lua
+    aliases: [scripting, lua filter, lua translator, 脚本扩展]
+  - canonical: JavaScript
+    aliases: [quickjs, jsc, javascriptcore, js插件]
+  - canonical: Emacs
+    aliases: [elisp, emacs lisp, 编辑器输入法]
+  - canonical: macOS
+    aliases: [darwin, carbon, tsm, 苹果, 切换延迟]

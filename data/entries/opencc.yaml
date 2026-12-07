@@ -1,0 +1,26 @@
+slug: opencc
+name: OpenCC
+url: https://github.com/BYVoid/OpenCC
+repo: BYVoid/OpenCC
+category: lexicons-normalization
+order: 1
+summary: Lexicon- and phrase-level script conversion library between Traditional and Simplified Chinese regional variants; C++.
+description: |
+  Canonical Open Chinese Convert library and dictionary suite performing forward maximum-matching segmentation and phrase-level conversion across Mainland Simplified, Taiwan Traditional, Hong Kong Traditional, and Japanese Shinjitai variants.
+  Widely embedded in input method engines (including librime and Fcitx5) as a post-conversion candidate filter.
+source_lang: en
+facets:
+  layer: lexicon
+  languages: [C++]
+  platforms: [Linux, macOS, Windows, Android, iOS]
+  schemes: [general]
+  keywords: [script conversion, Traditional Chinese, Simplified Chinese, OpenCC, regional variants, phrase conversion]
+media:
+  cover: ""
+  screenshots: []
+  snippet:
+    lang: bash
+    title: Command-Line Conversion
+    code: |
+      opencc -c s2twp.json -i input_simp.txt -o output_tw.txt
+links: {}

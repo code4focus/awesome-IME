@@ -1,0 +1,257 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ResourceCard from '../components/ResourceCard.astro';
+import { formatSchemeLabel, getCategories, getEnrichedEntries, withBase } from '../lib/data';
+
+const categories = getCategories();
+const entries = getEnrichedEntries();
+
+const categoryCounts = Object.fromEntries(
+  categories.map((c) => [c.id, entries.filter((e) => e.category === c.id).length])
+);
+
+const allLanguages = Array.from(new Set(entries.flatMap((e) => e.facets.languages))).sort();
+const allPlatforms = Array.from(new Set(entries.flatMap((e) => e.facets.platforms))).sort();
+const allSchemes = Array.from(new Set(entries.flatMap((e) => e.facets.schemes))).sort();
+
+const quickQueries = [
+  { label: 'librime', query: 'librime' },
+  { label: 'LOUDS / FST', query: 'trie fst' },
+  { label: 'Script Conversion (繁简)', query: '繁简转换' },
+  { label: 'Double Pinyin (双拼)', query: '双拼' },
+  { label: 'macOS Switching', query: 'macOS input source' },
+];
+---
+
+<BaseLayout title="Awesome IME — Input Method Engineering Archive">
+  <section class="border-b border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900/40">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+      <div class="max-w-3xl">
+        <p class="font-mono text-xs uppercase tracking-wider text-sky-600 dark:text-sky-400">
+          Curated Technical Archive · {entries.length} Resources · {categories.length} Categories
+        </p>
+        <h1 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
+          Awesome IME
+        </h1>
+        <p class="mt-3 text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+          Open-source repositories, technical specifications, and community consensus for the Input Method Editor (IME)
+          technology stack, focusing on Chinese (full Pinyin, double Pinyin, Wubi) and English.
+        </p>
+      </div>
+
+      <!-- Search Bar + Semantic Switch -->
+      <div class="mt-7 max-w-3xl">
+        <div class="relative flex items-center">
+          <span class="pointer-events-none absolute left-3.5 text-slate-400" aria-hidden="true">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z" />
+            </svg>
+          </span>
+          <input
+            id="search-input"
+            type="search"
+            autocomplete="off"
+            placeholder="Search by keyword, algorithm, language, or Chinese term (e.g. 双拼, FST, macOS latency)..."
+            class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 pl-10 pr-24 py-3 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 shadow-xs"
+          />
+          <kbd class="pointer-events-none absolute right-3 hidden sm:inline-flex items-center rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-1.5 py-0.5 font-mono text-[11px] text-slate-400">
+            /
+          </kbd>
+        </div>
+
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-xs text-slate-500 dark:text-slate-400 mr-1">Try:</span>
+            {quickQueries.map((q) => (
+              <button
+                type="button"
+                data-quick-query={q.query}
+                class="quick-query-btn rounded-full border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 px-2.5 py-0.5 text-xs text-slate-600 dark:text-slate-300 hover:border-sky-400 hover:text-sky-600 dark:hover:text-sky-400 transition-colors cursor-pointer"
+              >
+                {q.label}
+              </button>
+            ))}
+          </div>
+
+          <div class="flex items-center gap-2">
+            <label
+              class="inline-flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300 cursor-pointer select-none"
+              title="Enable in-browser multilingual semantic search (downloads quantized MiniLM model once and caches locally)"
+            >
+              <input
+                id="semantic-toggle"
+                type="checkbox"
+                class="h-3.5 w-3.5 rounded border-slate-300 dark:border-slate-700 accent-sky-600 cursor-pointer"
+              />
+              <span class="font-medium">Semantic Search (Beta)</span>
+            </label>
+            <span id="semantic-status" class="font-mono text-[11px] text-slate-500 dark:text-slate-400"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Directory -->
+  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <!-- Sidebar: Categories & Facets -->
+      <aside class="lg:col-span-3 space-y-6">
+        <div>
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
+            Categories
+          </h2>
+          <div class="flex flex-col gap-1" id="category-filters">
+            <button
+              type="button"
+              data-cat="all"
+              class="cat-btn active flex items-center justify-between rounded-lg px-3 py-2 text-left text-sm font-medium bg-slate-900 text-white dark:bg-sky-500/20 dark:text-sky-300 cursor-pointer"
+            >
+              <span>All Resources</span>
+              <span class="font-mono text-xs opacity-80">{entries.length}</span>
+            </button>
+            {categories.map((cat) => (
+              <button
+                type="button"
+                data-cat={cat.id}
+                class="cat-btn flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors cursor-pointer"
+              >
+                <span class="leading-snug">{cat.title}</span>
+                <span class="font-mono text-xs text-slate-400 shrink-0">{categoryCounts[cat.id] || 0}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="space-y-4 pt-4 border-t border-slate-200 dark:border-slate-800">
+          <div>
+            <label for="filter-language" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+              Language
+            </label>
+            <select
+              id="filter-language"
+              class="w-full rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-2.5 py-1.5 text-sm text-slate-700 dark:text-slate-200"
+            >
+              <option value="all">All Languages</option>
+              {allLanguages.map((lang) => <option value={lang}>{lang}</option>)}
+            </select>
+          </div>
+
+          <div>
+            <label for="filter-platform" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+              Platform
+            </label>
+            <select
+              id="filter-platform"
+              class="w-full rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-2.5 py-1.5 text-sm text-slate-700 dark:text-slate-200"
+            >
+              <option value="all">All Platforms</option>
+              {allPlatforms.map((plat) => <option value={plat}>{plat}</option>)}
+            </select>
+          </div>
+
+          <div>
+            <label for="filter-scheme" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+              Input Scheme
+            </label>
+            <select
+              id="filter-scheme"
+              class="w-full rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-2.5 py-1.5 text-sm text-slate-700 dark:text-slate-200"
+            >
+              <option value="all">All Schemes</option>
+              {allSchemes.map((s) => <option value={s}>{formatSchemeLabel(s)}</option>)}
+            </select>
+          </div>
+
+          <button
+            id="reset-filters"
+            type="button"
+            class="w-full rounded-lg border border-slate-200 dark:border-slate-800 px-3 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+          >
+            Reset Filters
+          </button>
+        </div>
+      </aside>
+
+      <!-- Results Area -->
+      <div class="lg:col-span-9">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <p id="results-summary" class="text-sm text-slate-600 dark:text-slate-400">
+            Showing <span class="font-semibold text-slate-900 dark:text-white">{entries.length}</span> of {entries.length} resources
+          </p>
+
+          <div class="inline-flex rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-0.5 text-xs">
+            <button
+              type="button"
+              id="view-grid"
+              class="view-btn rounded-md px-2.5 py-1 font-medium bg-slate-900 text-white dark:bg-slate-700 cursor-pointer"
+            >
+              Grid
+            </button>
+            <button
+              type="button"
+              id="view-list"
+              class="view-btn rounded-md px-2.5 py-1 font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+            >
+              List
+            </button>
+          </div>
+        </div>
+
+        <div id="cards-container" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+          {entries.map((entry) => <ResourceCard entry={entry} />)}
+        </div>
+
+        <div
+          id="empty-state"
+          class="hidden rounded-xl border border-dashed border-slate-300 dark:border-slate-700 p-12 text-center"
+        >
+          <p class="text-base font-medium text-slate-800 dark:text-slate-200">No matching resources found</p>
+          <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+            Try clearing active filters, using broader terms, or enabling Semantic Search for natural-language queries.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script define:vars={{ baseUrl: withBase('/') }}>
+    window.__AWESOME_IME_BASE__ = baseUrl;
+  </script>
+  <script>
+    import '../lib/directory-client';
+  </script>
+</BaseLayout>
+
+<style is:global>
+  #cards-container.list-mode {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+  #cards-container.list-mode .resource-card {
+    flex-direction: row;
+    align-items: stretch;
+  }
+  #cards-container.list-mode .card-media {
+    width: 11rem;
+    min-width: 11rem;
+    aspect-ratio: auto;
+    border-bottom: none;
+    border-right: 1px solid rgb(226 232 240 / 0.7);
+  }
+  @media (prefers-color-scheme: dark) {
+    #cards-container.list-mode .card-media {
+      border-right-color: rgb(30 41 59);
+    }
+  }
+  @media (max-width: 640px) {
+    #cards-container.list-mode .resource-card {
+      flex-direction: column;
+    }
+    #cards-container.list-mode .card-media {
+      width: 100%;
+      aspect-ratio: 1200 / 630;
+      border-right: none;
+    }
+  }
+</style>
