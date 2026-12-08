@@ -1,0 +1,29 @@
+slug: squirrel
+name: Squirrel
+url: https://github.com/rime/squirrel
+repo: rime/squirrel
+category: frameworks-frontends
+order: 3
+summary: macOS platform frontend for librime built on InputMethodKit; Swift.
+description: |
+  Native macOS platform frontend hosting librime via InputMethodKit and TextKit 2 candidate window rendering.
+  Handles macOS-specific composition and key-event edge cases including hardware Caps Lock synchronization on activation, remote-desktop modifier inference, chord typing rollover timers, and stranded composition cleanup when external tools switch input sources.
+source_lang: en
+facets:
+  layer: frontend
+  languages: [Swift]
+  platforms: [macOS]
+  schemes: [full-pinyin, double-pinyin, wubi]
+  keywords: [macOS, InputMethodKit, librime, Rime, platform frontend, candidate window, preedit, chord typing]
+media:
+  cover: ""
+  screenshots: []
+  snippet:
+    lang: yaml
+    title: Per-App ASCII Mode Configuration (squirrel.custom.yaml)
+    code: |
+      patch:
+        app_options:
+          com.apple.Terminal:
+            ascii_mode: true
+links: {}

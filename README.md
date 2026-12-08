@@ -6,11 +6,21 @@ Browse the searchable web directory (category filters, keyword search, and optio
 
 ## Contents
 
+- [Input Method Frameworks & Platform Frontends](#input-method-frameworks--platform-frontends)
 - [Engine Extensions](#engine-extensions)
 - [Decoding Primitives, Data Structures & Language Models](#decoding-primitives-data-structures--language-models)
 - [Lexicons & Text Normalization](#lexicons--text-normalization)
 - [Editor Integration & Input Source Utilities](#editor-integration--input-source-utilities)
 - [License](#license)
+
+## Input Method Frameworks & Platform Frontends
+
+- [Fcitx5](https://github.com/fcitx/fcitx5) — Modular input method framework for Linux and Unix-like systems supporting X11, Wayland, and D-Bus frontends; C++.
+- [IBus](https://github.com/ibus/ibus) — Multi-process D-Bus input method framework for Linux desktops isolating external engines from the bus daemon; C.
+- [Squirrel](https://github.com/rime/squirrel) — macOS platform frontend for librime built on InputMethodKit; Swift.
+- [fcitx5-macos](https://github.com/fcitx/fcitx5-macos) — macOS platform frontend for Fcitx5 binding InputMethodKit with Fcitx5 input method engines; Swift and C++.
+- [Weasel](https://github.com/rime/weasel) — Windows platform frontend for librime built on Text Services Framework and DirectWrite; C++.
+- [WindInput](https://github.com/huanfeng/WindInput) — Cross-platform Chinese input method targeting Wubi, table-based schemas, full Pinyin, and double Pinyin with memory-mapped double-array trie lexicons; Rust, C++, and Swift. `[zh]`
 
 ## Engine Extensions
 

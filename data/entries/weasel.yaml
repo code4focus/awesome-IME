@@ -1,0 +1,28 @@
+slug: weasel
+name: Weasel
+url: https://github.com/rime/weasel
+repo: rime/weasel
+category: frameworks-frontends
+order: 5
+summary: Windows platform frontend for librime built on Text Services Framework and DirectWrite; C++.
+description: |
+  Windows platform frontend hosting librime through a Text Services Framework (TSF) in-process DLL, named-pipe IPC server, and hardware-accelerated Direct2D/DirectWrite candidate window rendering.
+  Implements ITfCandidateListUIElement and ITfIntegratableCandidateListUIElement for UI-less and system-integrated hosts while handling Windows legacy client key-event quirks.
+source_lang: en
+facets:
+  layer: frontend
+  languages: [C++]
+  platforms: [Windows]
+  schemes: [full-pinyin, double-pinyin, wubi]
+  keywords: [Windows, TSF, Text Services Framework, librime, Rime, DirectWrite, Direct2D, platform frontend, candidate window]
+media:
+  cover: ""
+  screenshots: []
+  snippet:
+    lang: yaml
+    title: Inline Preedit Style Configuration (weasel.custom.yaml)
+    code: |
+      patch:
+        style/inline_preedit: true
+        style/horizontal: true
+links: {}

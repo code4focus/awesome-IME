@@ -1,0 +1,26 @@
+slug: ibus
+name: IBus
+url: https://github.com/ibus/ibus
+repo: ibus/ibus
+category: frameworks-frontends
+order: 2
+summary: Multi-process D-Bus input method framework for Linux desktops isolating external engines from the bus daemon; C.
+description: |
+  Process-isolated input method bus daemon (`ibus-daemon`) built on GLib and GDBus that dispatches asynchronous key events to out-of-process input method engines so engine crashes do not terminate the desktop session.
+  Supports Wayland `input-method-unstable-v1` and `v2`, surrounding text bounds validation, and GTK/Qt/XIM client integration.
+source_lang: en
+facets:
+  layer: framework
+  languages: [C, Python]
+  platforms: [Linux, BSD]
+  schemes: [full-pinyin, double-pinyin, wubi]
+  keywords: [Linux, Wayland, D-Bus, GNOME, input method framework, IBus, process isolation]
+media:
+  cover: ""
+  screenshots: []
+  snippet:
+    lang: bash
+    title: List Available IBus Engines
+    code: |
+      ibus list-engine
+links: {}

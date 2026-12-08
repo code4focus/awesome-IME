@@ -1,0 +1,26 @@
+slug: fcitx5-macos
+name: fcitx5-macos
+url: https://github.com/fcitx/fcitx5-macos
+repo: fcitx/fcitx5-macos
+category: frameworks-frontends
+order: 4
+summary: macOS platform frontend for Fcitx5 binding InputMethodKit with Fcitx5 input method engines; Swift and C++.
+description: |
+  macOS port of the Fcitx5 input method framework pairing an InputMethodKit Swift frontend with a dedicated C++ Fcitx5 event loop and WebView candidate window.
+  Addresses macOS client compatibility issues including per-PID Secure Event Input verification, Safari focus recovery, Edit menu shortcut routing, and surrounding text integration across Chinese Pinyin, double Pinyin, Wubi, and Rime plugins.
+source_lang: en
+facets:
+  layer: frontend
+  languages: [Swift, C++]
+  platforms: [macOS]
+  schemes: [full-pinyin, double-pinyin, wubi]
+  keywords: [macOS, InputMethodKit, Fcitx5, platform frontend, candidate window, preedit, Secure Event Input]
+media:
+  cover: ""
+  screenshots: []
+  snippet:
+    lang: bash
+    title: Install via Homebrew Cask
+    code: |
+      brew install --cask fcitx5
+links: {}

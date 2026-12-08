@@ -1,0 +1,29 @@
+slug: windinput
+name: WindInput
+url: https://github.com/huanfeng/WindInput
+repo: huanfeng/WindInput
+category: frameworks-frontends
+order: 6
+summary: Cross-platform Chinese input method targeting Wubi, table-based schemas, full Pinyin, and double Pinyin with memory-mapped double-array trie lexicons; Rust, C++, and Swift.
+description: |
+  Standalone Chinese input method combining a Rust conversion engine with native platform frontends for Windows (TSF), macOS (InputMethodKit), and Linux.
+  Uses memory-mapped WDAT double-array trie lexicons with subtree max-weight pruning, zero-copy librime-octagram grammar model loading, and an overlapped named-pipe TSF client with circuit-breaker fault isolation and host Z-Band window rendering.
+source_lang: zh
+facets:
+  layer: frontend
+  languages: [Rust, C++, Swift]
+  platforms: [Windows, macOS, Linux]
+  schemes: [wubi, full-pinyin, double-pinyin]
+  keywords: [Wubi, double-array trie, TSF, InputMethodKit, mmap, full Pinyin, double Pinyin, Rust]
+media:
+  cover: ""
+  screenshots: []
+  snippet:
+    lang: text
+    title: WDAT Binary Lexicon Layout
+    code: |
+      [Header 48B]
+      [DAT Base][DAT Check][DAT MaxW]
+      [LeafTable][EntryRecords][StringPool]
+      [Optional AbbrevSection][CharMap 1028B]
+links: {}

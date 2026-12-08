@@ -1,0 +1,26 @@
+slug: fcitx5
+name: Fcitx5
+url: https://github.com/fcitx/fcitx5
+repo: fcitx/fcitx5
+category: frameworks-frontends
+order: 1
+summary: Modular input method framework for Linux and Unix-like systems supporting X11, Wayland, and D-Bus frontends; C++.
+description: |
+  Single-process modular input method framework loading engines and UI addons directly into an event loop (`sd-event` or `libuv`) with deferred UI flush batching.
+  Provides Wayland `input-method-unstable-v2` and `virtual-keyboard-unstable-v1` support (handling compositor vs. client key repetition and XKB keymap deduplication), alongside D-Bus, IBus compatibility, and XIM frontends.
+source_lang: en
+facets:
+  layer: framework
+  languages: [C++]
+  platforms: [Linux, BSD]
+  schemes: [full-pinyin, double-pinyin, wubi]
+  keywords: [Linux, Wayland, X11, D-Bus, input method framework, Fcitx5, XKB, preedit]
+media:
+  cover: ""
+  screenshots: []
+  snippet:
+    lang: bash
+    title: Run Fcitx5 Diagnostic Check
+    code: |
+      fcitx5-diagnose
+links: {}
